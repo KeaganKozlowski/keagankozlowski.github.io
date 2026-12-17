@@ -1,314 +1,394 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-GB" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keagan Kozlowski | Portfolio</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Setup Tailwind & Inter Font -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class', // 'class' enables manual dark mode toggling
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                    },
-                    animation: {
-                        'pulse-green': 'pulse-green 0.5s',
-                        'shake-red': 'shake-red 0.5s',
-                    },
-                    keyframes: {
-                        'pulse-green': {
-                            '0%, 100%': { transform: 'scale(1)', color: 'inherit' },
-                            '50%': { transform: 'scale(1.2)', color: '#22c55e' }, // green-500
-                        },
-                        'shake-red': {
-                            '0%, 100%': { transform: 'translateX(0)' },
-                            '25%': { transform: 'translateX(-5px)' },
-                            '75%': { transform: 'translateX(5px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Custom Styles -->
-    <style>
-        /* Inter font from Google Fonts */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Keagan Kozlowski | Software developer</title>
+  <meta name="description" content="Keagan Kozlowski is a software developer and computer science student on placement in DevOps and backend development. See his projects, get in touch, or try to outrun the yeti.">
+  <link rel="canonical" href="https://koz.ski/">
 
-        /* Add a custom animation class */
-        .animate-pulse-green {
-            animation: pulse-green 0.5s;
-        }
-    </style>
+  <meta name="theme-color" content="#EEF3F6">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Link previews (LinkedIn, Slack, iMessage, X…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://koz.ski/">
+  <meta property="og:title" content="Keagan Kozlowski | Software developer">
+  <meta property="og:description" content="Projects in machine learning, Bluetooth wearables and desktop apps. Plus a terminal, a ski game and 19 hidden achievements.">
+  <meta property="og:image" content="https://koz.ski/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@75..100,400..600&display=swap">
+
+  <!-- Apply the saved theme before first paint, so there's no white flash in dark mode -->
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        var t = localStorage.getItem('koz:theme');
+        var a = localStorage.getItem('koz:accent');
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        r.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (a && a !== 'red') r.setAttribute('data-accent', a);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Keagan Kozlowski",
+    "url": "https://koz.ski/",
+    "jobTitle": "Software developer",
+    "sameAs": ["https://github.com/keagankozlowski", "https://linkedin.com/in/keagankozlowski"]
+  }
+  </script>
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8.5 20h7M9.5 17h5"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></g></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 9V6.5A2.5 2.5 0 1 0 6.5 9H9zm0 0h6m-6 0v6m6-6V6.5A2.5 2.5 0 1 1 17.5 9H15zm0 0v6m0 0h-6m6 0v2.5a2.5 2.5 0 1 0 2.5-2.5H15zm-6 0v2.5A2.5 2.5 0 1 1 6.5 15H9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  </svg>
 
-    <!-- Header & Navigation -->
-    <header class="sticky top-0 z-50 bg-white/70 dark:bg-gray-900/70 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
-        <nav class="max-w-5xl mx-auto flex justify-between items-center p-4">
-            <!-- Logo/Name -->
-            <a href="#" class="text-2xl font-bold text-blue-600 dark:text-blue-500">
-                Keagan Kozlowski
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ───────────── Navigation ───────────── -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="logo" id="logo" aria-label="koz.ski, back to top">koz.ski</a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#arcade" data-nav="arcade">Arcade</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="ach-pill" type="button" data-open-achievements aria-label="Achievements">
+          <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>
+          <span data-ach-count>0/0</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="kbd-btn only-fine" type="button" data-open-palette aria-label="Open command palette">
+          <kbd data-mod-key>Ctrl</kbd><kbd>K</kbd>
+        </button>
+        <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Open menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" id="top">
+      <h1 class="hero-name" id="hero-name" aria-label="Keagan Kozlowski">
+        <span class="line" aria-hidden="true">Keagan</span>
+        <span class="line" aria-hidden="true">Kozlowski</span>
+      </h1>
+
+      <div class="hero-grid">
+        <div class="hero-intro">
+          <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-site="status"></span></p>
+          <p class="lede" data-site="lede"></p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#work">See my projects</a>
+            <a class="btn" href="#contact">Get in touch</a>
+            <a class="btn btn-quiet" data-cv hidden download>
+              <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Download CV
             </a>
-
-            <!-- Desktop Nav Links -->
-            <div class="hidden md:flex items-center space-x-6">
-                <a href="#who-am-i" class="nav-link font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">Who Am I?</a>
-                <a href="#projects" class="nav-link font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">Projects</a>
-                <a href="#contact" class="nav-link font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">Contact</a>
-                
-                <!-- Social & Utility Icons -->
-                <div class="flex items-center space-x-4 pl-4 border-l border-gray-300 dark:border-gray-700">
-                    <a href="https://github.com/keagankozlowski" target="_blank" aria-label="GitHub" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">
-                        <i class="fab fa-github fa-lg"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/keagankozlowski" target="_blank" aria-label="LinkedIn" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">
-                        <i class="fab fa-linkedin fa-lg"></i>
-                    </a>
-                    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">
-                        <i class="fas fa-adjust fa-lg"></i>
-                    </button>
-                    <button id="easter-egg-toggle" aria-label="Easter Egg" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">
-                        <i class="fas fa-question fa-lg"></i>
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Mobile Menu Button (can be implemented later) -->
-            <div class="md:hidden">
-                <button class="text-gray-500 dark:text-gray-400">
-                    <i class="fas fa-bars fa-lg"></i>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Main Content -->
-    <main class="max-w-5xl mx-auto p-4 sm:p-8 mt-10">
-
-        <!-- Section: Who Am I? -->
-        <section id="who-am-i" class="mb-24 min-h-[60vh] flex flex-col justify-center">
-            <h1 class="text-5xl md:text-7xl font-extrabold mb-4">Hi, I'm Keagan.</h1>
-            <h2 class="text-3xl md:text-4xl font-semibold text-blue-600 dark:text-blue-500 mb-8">A Software Developer & CS Student.</h2>
-            <p class="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-3xl leading-relaxed">
-                I'm passionate about building cool things for the web, from interactive front-end experiences to robust back-end systems. 
-                I'm currently on placement, honing my skills in DevOps and Backend development.
-                Welcome to my little corner of the internet.
-            </p>
-        </section>
-
-        <!-- Section: Projects -->
-        <section id="projects" class="mb-24">
-            <h2 class="text-4xl font-bold mb-8 border-b-4 border-blue-500 pb-2 inline-block">Projects</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <!-- Project Card 1 -->
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-semibold mb-3">Portfolio Website</h3>
-                        <p class="text-gray-700 dark:text-gray-300 mb-4">
-                            The very site you're on right now! Refactored from a multi-page site into a clean,
-                            single-page application using Tailwind CSS and JavaScript for a professional look.
-                        </p>
-                        <div class="flex space-x-4">
-                            <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">HTML</span>
-                            <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Tailwind CSS</span>
-                            <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">JavaScript</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project Card 2 -->
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-semibold mb-3">Virtual Stock Market Trading Simulator</h3>
-                        <p class="text-gray-700 dark:text-gray-300 mb-4">
-                            Practice your trading strategies without risking a penny. 
-                            This desktop simulator provides access to historical and real-time 
-                            data for over 5,500 NASDAQ stocks. Its interactive dashboard includes 
-                            dynamic price charts, detailed stock analysis, and live portfolio tracking.
-                        </p>
-                        <div class="flex space-x-4">
-                            <span class="inline-block bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Java</span>
-                            <span class="inline-block bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">JavaFX</span>
-                            <span class="inline-block bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">RNN</span>
-                            <span class="inline-block bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">LSTM</span>
-                            <span class="inline-block bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Big Data</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project Card 3 -->
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-semibold mb-3">Many Pinetimes Heartbeat</h3>
-                        <p class="text-gray-700 dark:text-gray-300 mb-4">
-                            Control live, interactive art installations using real-time audience data.
-                            This open-source system provides a stable connection to multiple PineTime watches, 
-                            extracting biometric data like heart rate, motion, and step counts. It features 
-                            robust Bluetooth data transmission and a central GUI for real-time device monitoring 
-                            and system control.
-                        </p>
-                        <div class="flex space-x-4">
-                            <span class="inline-block bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Python</span>
-                            <span class="inline-block bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Flet</span>
-                            <span class="inline-block bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">BLEAK</span>
-                        </div>
-                    </div>
-                </div>
-
-                 <!-- Project Card 4 -->
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-semibold mb-3">Email Text Spam Classification</h3>
-                        <p class="text-gray-700 dark:text-gray-300 mb-4">
-                            This is an intelligent pipeline that accurately classifies and filters 
-                            spam emails using natural language processing. The system analyses email 
-                            content, achieving a 98.36% accuracy rate on unseen data with a fine-tuned 
-                            Naive Bayes classifier. Its performance and robustness were also validated 
-                            against a deep-learning CNN architecture.
-                        </p>
-                        <div class="flex space-x-4">
-                            <span class="inline-block bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Python</span>
-                            <span class="inline-block bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">Pandas</span>
-                            <span class="inline-block bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">NumPy</span>
-                            <span class="inline-block bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">SciPy</span>
-                            <span class="inline-block bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">CNN</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Section: Contact -->
-        <section id="contact" class="mb-24 text-center">
-            <h2 class="text-4xl font-bold mb-8 border-b-4 border-blue-500 pb-2 inline-block">Get In Touch</h2>
-            <p class="text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto mb-8">
-                I'm always open to new opportunities and collaborations. 
-                Whether you have a question or just want to say hi, feel free to reach out.
-            </p>
-            <!-- Anti-Scraping Email: This will be populated by JavaScript -->
-            <span id="email-placeholder" class="text-xl font-semibold text-blue-600 dark:text-blue-500">
-                <!-- loading email... -->
-            </span>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="text-center p-8 border-t border-gray-200 dark:border-gray-800 mt-16">
-        <p class="text-gray-600 dark:text-gray-400">&copy; <span id="copyright-year"></span> Keagan Kozlowski. All rights reserved.</p>
-    </footer>
-
-
-    <!-- Easter Egg Modal -->
-    <div id="modal-overlay" class="fixed inset-0 bg-black/70 z-50 flex justify-center items-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
-        <div id="modal-content" class="bg-white dark:bg-gray-800 rounded-lg shadow-2xl w-full max-w-md transform scale-95 transition-transform duration-300">
-            
-            <!-- Initial Question -->
-            <div id="modal-question" class="p-8 text-center">
-                <h3 class="text-3xl font-bold mb-4">Are you bored?</h3>
-                <p class="text-lg text-gray-700 dark:text-gray-300 mb-8">If not, why are you here?</p>
-                <div class="flex justify-center space-x-4">
-                    <button id="modal-no" class="px-6 py-3 rounded-lg font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
-                        <i class="fas fa-times mr-2"></i> No
-                    </button>
-                    <button id="modal-yes" class="px-6 py-3 rounded-lg font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors">
-                        <i class="fas fa-check mr-2"></i> Yes
-                    </button>
-                </div>
-            </div>
-
-            <!-- Clicker Game (Initially Hidden) -->
-            <div id="game-container" class="p-8 text-center hidden relative"> <!-- Added 'relative' for positioning close button -->
-                <button id="game-close" class="absolute top-3 right-3 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white" aria-label="Close modal">
-                    <i class="fas fa-times fa-lg"></i>
-                </button>
-                <h3 class="text-2xl font-bold mb-4">Clicker Game!</h3>
-                <!-- Coin Display -->
-                <div class="my-6">
-                    <span id="game-currency-amount" class="text-5xl font-bold text-gray-800 dark:text-gray-100 transition-all duration-500">0</span>
-                    <span class="text-lg text-gray-600 dark:text-gray-400 ml-2">coins</span>
-                </div>
-                <!-- Main Click Button -->
-                <button id="game-button" class="w-full px-6 py-3 rounded-lg bg-blue-600 text-white text-lg font-medium hover:bg-blue-700 transition active:scale-95 mb-6">
-                    Click Me!
-                </button>
-                
-                <!-- Upgrade Buttons -->
-                <div class="space-y-4">
-                    <!-- Upgrade 1: Click Power -->
-                    <button id="upgrade-click" class="w-full px-4 py-3 rounded-lg bg-gray-200 dark:bg-gray-700 text-left transition hover:bg-gray-300 dark:hover:bg-gray-600" title="Increases the number of coins you get for each manual click.">
-                        <div class="flex justify-between items-center">
-                            <div>
-                                <p class="font-semibold">Stronger Click</p>
-                                <p class="text-sm text-gray-600 dark:text-gray-400">Level: <span id="click-level-display">1</span></p>
-                            </div>
-                            <div class="text-right">
-                                <p class="font-semibold">Cost</p>
-                                <p class="text-sm text-gray-600 dark:text-gray-400"><span id="click-cost-display">10</span> coins</p>
-                            </div>
-                        </div>
-                    </button>
-                    <!-- Upgrade 2: Auto Clicker -->
-                    <button id="upgrade-auto" class="w-full px-4 py-3 rounded-lg bg-gray-200 dark:bg-gray-700 text-left transition hover:bg-gray-300 dark:hover:bg-gray-600" title="Passively generates coins for you every second.">
-                        <div class="flex justify-between items-center">
-                            <div>
-                                <p class="font-semibold">Auto Clicker</p>
-                                <p class="text-sm text-gray-600 dark:text-gray-400">Level: <span id="auto-level-display">0</span> (+<span id="auto-power-display">0</span>/sec)</p>
-                            </div>
-                            <div class="text-right">
-                                <p class="font-semibold">Cost</p>
-                                <p class="text-sm text-gray-600 dark:text-gray-400"><span id="auto-cost-display">25</span> coins</p>
-                            </div>
-                        </div>
-                    </button>
-                </div>
-
-                <!-- Achievements Button -->
-                <button id="toggle-achievements" class="w-full mt-4 text-sm text-blue-600 dark:text-blue-400 hover:underline">
-                    Show/Hide Achievements
-                </button>
-
-                <!-- Achievements List -->
-                <div id="achievements-list-container" class="hidden mt-4 border-t border-gray-200 dark:border-gray-700 pt-4 max-h-40 overflow-y-auto">
-                    <h4 class="font-semibold text-lg mb-2">Achievements <span id="achievements-counter" class="text-sm font-normal text-gray-500 dark:text-gray-400 ml-1">(0 / 8)</span></h4>
-                    <div id="achievements-list" class="space-y-2">
-                        <!-- Achievements will be populated by game.js -->
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Achievement Unlocked Toast -->
-            <div id="achievement-toast" class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 p-4 rounded-lg shadow-lg transition-all duration-300 opacity-0 translate-y-full">
-                <p class="font-bold text-center" id="achievement-toast-title">Achievement Unlocked!</p>
-                <p class="text-sm text-center" id="achievement-toast-desc">You clicked the button!</p>
-            </div>
-
+          </div>
+          <ul class="hero-socials" aria-label="Profiles">
+            <li><a data-link="github" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+            <li><a data-link="linkedin" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+          </ul>
         </div>
+
+        <div class="term-wrap">
+          <div class="term" id="term">
+            <div class="term-bar">
+              <span>kzsh: visitor@koz.ski</span>
+              <span class="term-hint only-fine">Tab completes, ↑ for history</span>
+            </div>
+            <div class="term-body" id="term-body">
+              <div id="term-output" role="log" aria-live="polite" aria-label="Terminal output"></div>
+              <form class="term-line" id="term-form" autocomplete="off">
+                <label for="term-input" class="prompt"><span class="prompt-long">visitor@koz.ski:</span>~$</label>
+                <input id="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type a terminal command">
+              </form>
+            </div>
+          </div>
+          <div class="term-chips" aria-label="Try a command">
+            <button type="button" data-cmd="help">help</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="neofetch">neofetch</button>
+            <button type="button" data-cmd="sudo hire-keagan">sudo hire-keagan</button>
+            <button type="button" data-cmd="ski">ski</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Work ───────────── -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="work-title">Selected work</h2>
+          <p class="section-sub">Open a project to see what it does and how it's built.</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <ul class="projects" id="projects"></ul>
+      <p class="projects-empty" id="projects-empty" hidden></p>
+    </section>
+
+    <!-- ───────────── About ───────────── -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 class="section-title" id="about-title">About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy" id="about-copy"></div>
+        <dl class="facts">
+          <div class="fact">
+            <dt>Right now</dt>
+            <dd data-site="status"></dd>
+          </div>
+          <div class="fact">
+            <dt>My local time</dt>
+            <dd><span class="clock" id="clock">--:--</span> <span class="clock-note" id="clock-note"></span></dd>
+          </div>
+          <div class="fact" id="experience-fact" hidden>
+            <dt>Experience</dt>
+            <dd><ol class="experience" id="experience"></ol></dd>
+          </div>
+          <div class="fact">
+            <dt>Toolbox</dt>
+            <dd>
+              <div class="toolbox" id="toolbox"></div>
+              <p class="toolbox-hint">Select a skill to see the projects that use it.</p>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ───────────── Arcade ───────────── -->
+    <section class="section" id="arcade" aria-labelledby="arcade-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="arcade-title">Arcade</h2>
+          <p class="section-sub">Two small games I built for this site. Your scores and progress are saved in this browser.</p>
+        </div>
+      </div>
+      <div class="arcade-grid">
+        <button class="game-tile game-tile-slope" type="button" data-open-arcade="slope">
+          <canvas class="slope-preview" id="slope-preview" aria-hidden="true"></canvas>
+          <span class="game-tile-body">
+            <span class="game-tile-title">Slope</span>
+            <span class="game-tile-text">Ski through the gates, dodge the trees, and don't let the yeti catch you.</span>
+            <span class="game-tile-meta">Your best: <strong data-slope-best>no runs yet</strong></span>
+          </span>
+        </button>
+        <button class="game-tile game-tile-clicker" type="button" data-open-arcade="clicker">
+          <span class="game-tile-body">
+            <span class="game-tile-title">Commit clicker</span>
+            <span class="game-tile-text">Push commits, buy CI pipelines, and ship while you're away.</span>
+            <span class="game-tile-meta">Shipped so far: <strong data-clicker-total>0 commits</strong></span>
+          </span>
+          <span class="commit-graph" aria-hidden="true" id="commit-graph"></span>
+        </button>
+        <div class="ach-card">
+          <p class="ach-card-title">You've found <strong data-ach-found>0</strong> of <strong data-ach-total>0</strong> achievements</p>
+          <div class="progress" role="progressbar" aria-label="Achievements found" data-ach-progressbar><span data-ach-progress></span></div>
+          <p class="ach-card-text">Some are for exploring, some are for playing, and a few are well hidden.</p>
+          <button class="btn" type="button" data-open-achievements>See all achievements</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Contact ───────────── -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Get in touch</h2>
+      <p class="contact-text">I'm always open to new opportunities and collaborations. If you have a question or just want to say hi, send me an email.</p>
+      <div class="email-row">
+        <a class="email-big" data-email href="#contact">keagan [at] koz [dot] ski</a>
+        <button class="btn copy-btn" type="button" data-copy-email>
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy email</span>
+        </button>
+      </div>
+      <ul class="contact-links">
+        <li><a class="btn btn-quiet" data-link="github" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a class="btn btn-quiet" data-link="linkedin" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+        <li><a class="btn btn-quiet" data-cv hidden download><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Download CV</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <p>© <span data-year></span> Keagan Kozlowski. Built by hand, no frameworks.</p>
+      <p class="footer-hint">
+        <span class="only-fine">Press <kbd data-mod-key>Ctrl</kbd> <kbd>K</kbd> for shortcuts, or</span>
+        <span>try <button class="link-btn" type="button" data-cmd-focus>the terminal</button>.</span>
+        <span data-ach-count-text></span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ───────────── Mobile menu ───────────── -->
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu-head">
+      <span class="logo">koz.ski</span>
+      <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="menu-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#arcade">Arcade</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="menu-actions">
+      <button class="btn" type="button" data-theme-toggle><span class="theme-label">Dark mode</span></button>
+      <button class="btn" type="button" data-open-achievements>Achievements <span data-ach-count></span></button>
+      <button class="btn" type="button" data-open-arcade="slope">Play Slope</button>
+    </div>
+    <div class="swatches" role="group" aria-label="Accent colour">
+      <button type="button" class="swatch" data-accent-pick="red" aria-label="Red accent"></button>
+      <button type="button" class="swatch" data-accent-pick="blue" aria-label="Blue accent"></button>
+      <button type="button" class="swatch" data-accent-pick="green" aria-label="Green accent"></button>
+      <button type="button" class="swatch" data-accent-pick="yellow" aria-label="Yellow accent"></button>
+    </div>
+  </dialog>
+
+  <!-- ───────────── Command palette ───────────── -->
+  <dialog class="palette" id="palette" aria-label="Command palette">
+    <div class="palette-search">
+      <svg class="icon" aria-hidden="true"><use href="#i-command"/></svg>
+      <input id="palette-input" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+    <div class="palette-foot">
+      <span>Accent colour</span>
+      <div class="swatches" role="group" aria-label="Accent colour">
+        <button type="button" class="swatch" data-accent-pick="red" aria-label="Red accent"></button>
+        <button type="button" class="swatch" data-accent-pick="blue" aria-label="Blue accent"></button>
+        <button type="button" class="swatch" data-accent-pick="green" aria-label="Green accent"></button>
+        <button type="button" class="swatch" data-accent-pick="yellow" aria-label="Yellow accent"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ───────────── Achievements ───────────── -->
+  <dialog class="sheet" id="achievements" aria-labelledby="ach-title">
+    <div class="sheet-head">
+      <div>
+        <h2 id="ach-title">Achievements</h2>
+        <p class="sheet-sub"><span data-ach-found>0</span> of <span data-ach-total>0</span> found</p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close achievements"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="progress" aria-hidden="true"><span data-ach-progress></span></div>
+    <ul class="ach-list" id="ach-list"></ul>
+    <div class="sheet-foot">
+      <button class="link-btn" type="button" id="ach-reset">Reset my progress</button>
+    </div>
+  </dialog>
+
+  <!-- ───────────── Arcade ───────────── -->
+  <dialog class="sheet arcade" id="arcade-dialog" aria-label="Arcade">
+    <div class="sheet-head arcade-head">
+      <div class="tabs" role="tablist" aria-label="Games">
+        <button role="tab" type="button" id="tab-slope" aria-controls="panel-slope" aria-selected="true" data-tab="slope">Slope</button>
+        <button role="tab" type="button" id="tab-clicker" aria-controls="panel-clicker" aria-selected="false" data-tab="clicker" tabindex="-1"><span class="hide-xs">Commit </span>clicker</button>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close arcade"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
 
+    <!-- Slope -->
+    <div class="panel" role="tabpanel" id="panel-slope" aria-labelledby="tab-slope">
+      <div class="slope" id="slope">
+        <canvas id="slope-canvas" aria-label="Slope game"></canvas>
+        <div class="slope-hud" aria-hidden="true">
+          <span><b id="hud-dist">0</b> m</span>
+          <span><b id="hud-gates">0</b> gates</span>
+          <span class="hud-yeti" id="hud-yeti" hidden>Yeti <b id="hud-yeti-gap">0</b> m behind</span>
+        </div>
+        <div class="slope-overlay" id="slope-overlay">
+          <div class="slope-card">
+            <h3 id="slope-title">Slope</h3>
+            <p id="slope-text">Ski down the mountain, go through gates for bonus points, and steer clear of trees and rocks. After 600 m, keep moving.</p>
+            <p class="slope-controls" id="slope-controls"></p>
+            <div class="slope-stats" id="slope-stats" hidden></div>
+            <div class="slope-actions">
+              <button class="btn btn-primary" type="button" id="slope-start">Start run</button>
+              <button class="btn" type="button" id="slope-share" hidden>Share score</button>
+            </div>
+            <p class="slope-best">Your best: <strong data-slope-best>no runs yet</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <!-- Main JavaScript -->
-    <!-- REMOVED the large inline <script> block -->
+    <!-- Clicker -->
+    <div class="panel" role="tabpanel" id="panel-clicker" aria-labelledby="tab-clicker" hidden>
+      <div class="clicker">
+        <div class="clicker-main">
+          <p class="clicker-count"><b id="ck-count">0</b> <span>commits</span></p>
+          <p class="clicker-rate"><span id="ck-rate">0</span> per second, <span id="ck-power">1</span> per push</p>
+          <button class="push-btn" type="button" id="ck-push">
+            <span class="push-label">git push</span>
+          </button>
+          <div class="floaters" id="ck-floaters" aria-hidden="true"></div>
+        </div>
+        <ul class="upgrades" id="ck-upgrades" aria-label="Upgrades"></ul>
+        <p class="clicker-foot">Lifetime: <span id="ck-total">0</span> commits shipped. <button class="link-btn" type="button" id="ck-reset">Reset game</button></p>
+      </div>
+    </div>
+  </dialog>
 
-    <!-- Load JavaScript files -->
-    <!-- 'defer' ensures they run after the HTML is parsed, in order -->
-    <script src="theme.js" defer></script>
-    <script src="main.js" defer></script>
-    <script src="game.js" defer></script>
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <noscript>
+    <p class="noscript">This site works best with JavaScript turned on. You can still email Keagan at keagan [at] koz [dot] ski.</p>
+  </noscript>
+
+  <script src="data.js" defer></script>
+  <script src="theme.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="effects.js" defer></script>
+  <script src="terminal.js" defer></script>
+  <script src="game.js" defer></script>
 </body>
 </html>
-
