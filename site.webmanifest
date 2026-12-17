@@ -1,0 +1,13 @@
+{
+  "name": "Keagan Kozlowski",
+  "short_name": "koz.ski",
+  "description": "Keagan Kozlowski's portfolio, terminal and ski game.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef3f6",
+  "theme_color": "#0f2536",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
